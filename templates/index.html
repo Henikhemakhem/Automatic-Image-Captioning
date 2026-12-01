@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Image Insight — AI image analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Image Insight home">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>Image<span class="brand-light">Insight</span></span>
+        </a>
+        <span class="topbar-note">AI-powered visual understanding</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> SEE THE STORY IN EVERY IMAGE</p>
+        <h1 id="page-title">A little more insight.<br><span>From every image.</span></h1>
+        <p class="intro-copy">Upload an image to discover what kind it is and get a thoughtful description of what’s inside.</p>
+      </section>
+
+      <section class="workspace" aria-label="Image analysis">
+        <div class="upload-panel" id="upload-panel">
+          <input id="image-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <div class="drop-area" id="drop-area">
+            <div class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h2>Bring an image to life</h2>
+            <p>Choose an image from your device to get started.</p>
+            <button type="button" class="button button-secondary" id="choose-button">Choose an image</button>
+            <p class="file-note">JPEG, PNG or WebP · up to 10 MB</p>
+          </div>
+          <div class="preview-area" id="preview-area" hidden>
+            <div class="preview-image-wrap">
+              <img id="image-preview" alt="Selected image preview">
+            </div>
+            <div class="preview-meta">
+              <div class="file-details">
+                <span class="file-name" id="file-name"></span>
+                <span class="file-size" id="file-size"></span>
+              </div>
+              <button type="button" class="text-button" id="change-button">Change image</button>
+            </div>
+            <button type="button" class="button button-primary analyze-button" id="analyze-button">
+              <span class="button-label">Analyze image</span>
+              <span class="button-arrow" aria-hidden="true">↗</span>
+            </button>
+            <div class="loading-state" id="loading-state" role="status" aria-live="polite" hidden>
+              <span class="spinner" aria-hidden="true"></span>
+              <span>Looking closely at your image…</span>
+            </div>
+          </div>
+        </div>
+
+        <section class="result-panel" id="result-panel" aria-live="polite" hidden>
+          <div class="result-heading">
+            <div>
+              <p class="eyebrow">YOUR IMAGE, UNDERSTOOD</p>
+              <h2>Here’s what we see</h2>
+            </div>
+            <span class="result-sparkle" aria-hidden="true">✦</span>
+          </div>
+          <div class="category-card">
+            <div class="category-icon" aria-hidden="true">◉</div>
+            <div class="category-copy">
+              <span class="result-label">IMAGE TYPE</span>
+              <strong id="result-category"></strong>
+            </div>
+            <span class="confidence" id="result-confidence"></span>
+          </div>
+          <div class="caption-card">
+            <span class="result-label">DESCRIPTION</span>
+            <p id="result-caption"></p>
+          </div>
+          <p class="processing-note" id="processing-note"></p>
+          <button type="button" class="button button-secondary another-button" id="another-button">Analyze another image</button>
+        </section>
+      </section>
+
+      <p class="privacy-note"><span aria-hidden="true">⌑</span> Your image is processed for analysis and isn’t saved by this app.</p>
+      <footer>Powered by pretrained vision models <span>·</span> CLIP + BLIP</footer>
+    </main>
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </body>
+</html>
